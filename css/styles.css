@@ -607,46 +607,8 @@ ol {
   }
 }
 
-.past-shows {
-  margin-top: 2.5rem;
-}
-
-.past-shows summary {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  color: var(--muted);
-  font-weight: 500;
-  cursor: pointer;
-  list-style: none;
-}
-
-.past-shows summary::-webkit-details-marker {
-  display: none;
-}
-
-.past-shows summary::before {
-  content: "+";
-  display: grid;
-  place-items: center;
-  width: 1.4rem;
-  height: 1.4rem;
-  border: 1px solid var(--border);
-  border-radius: 50%;
-  font-size: 0.9rem;
-  line-height: 1;
-}
-
-.past-shows[open] summary::before {
-  content: "\2212";
-}
-
-.past-shows summary:hover {
-  color: var(--text);
-}
-
 .show-list-past {
-  margin-top: 1.25rem;
+  margin-top: 2.5rem;
 }
 
 .show-list-past .show {
@@ -870,10 +832,6 @@ ol {
 
 .follow .section-head {
   text-align: center;
-}
-
-.follow .section-intro {
-  margin-inline: auto;
 }
 
 .social-buttons {

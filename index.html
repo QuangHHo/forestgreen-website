@@ -75,21 +75,16 @@
     <section class="section section-alt" id="shows" aria-labelledby="shows-title">
       <div class="container narrow">
         <header class="section-head">
-          <p class="eyebrow">On stage</p>
           <h2 id="shows-title">Live shows</h2>
         </header>
         <ol class="show-list" id="shows-upcoming"></ol>
-        <details class="past-shows" id="past-shows" hidden>
-          <summary>Past shows</summary>
-          <ol class="show-list show-list-past" id="shows-past"></ol>
-        </details>
+        <ol class="show-list show-list-past" id="shows-past" aria-label="Past shows" hidden></ol>
       </div>
     </section>
 
     <section class="section" id="gallery" aria-labelledby="gallery-title">
       <div class="container wide">
         <header class="section-head">
-          <p class="eyebrow">From the room</p>
           <h2 id="gallery-title">Gallery</h2>
         </header>
         <div class="gallery-grid" id="gallery-grid"></div>
@@ -99,9 +94,7 @@
     <section class="section section-alt follow" id="follow" aria-labelledby="follow-title">
       <div class="container narrow">
         <header class="section-head">
-          <p class="eyebrow">Stay in the loop</p>
-          <h2 id="follow-title">Follow Forest Green</h2>
-          <p class="section-intro">Show announcements, new releases and photos land on our socials first.</p>
+          <p class="eyebrow" id="follow-title">Stay in the loop</p>
         </header>
         <ul class="social-buttons" data-socials="buttons"></ul>
         <p class="contact" id="contact"></p>

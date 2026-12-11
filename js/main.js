@@ -187,8 +187,9 @@
     }
 
     if (past.length) {
-      document.getElementById("shows-past").append(...past.map((show) => showItem(show, true)));
-      document.getElementById("past-shows").hidden = false;
+      const pastList = document.getElementById("shows-past");
+      pastList.append(...past.map((show) => showItem(show, true)));
+      pastList.hidden = false;
     }
   }
 
