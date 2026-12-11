@@ -1,5 +1,8 @@
 /*
-  Site content for Forest Green. Edit this file to update the website.
+  Site content for Forest Green.
+  Shows and gallery on the running site come from content/site.json,
+  which the admin portal edits. The copies below are the fallback when
+  that file cannot be loaded. Social links and the Spotify URL are edited here.
   Anything marked PLACEHOLDER should be replaced with real details.
 */
 window.SITE_DATA = {

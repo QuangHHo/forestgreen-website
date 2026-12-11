@@ -321,10 +321,24 @@
     });
   }
 
-  renderSocials();
-  renderSpotify();
-  renderShows();
-  renderGallery();
-  setupHeader();
-  document.getElementById("year").textContent = String(new Date().getFullYear());
+  async function loadPublishedContent() {
+    try {
+      const response = await fetch("content/site.json", { cache: "no-store", signal: AbortSignal.timeout(4000) });
+      if (!response.ok) return;
+      const content = await response.json();
+      if (Array.isArray(content.shows)) data.shows = content.shows;
+      if (Array.isArray(content.gallery)) data.gallery = content.gallery;
+    } catch {
+      // Keep the shows and gallery bundled in data.js.
+    }
+  }
+
+  loadPublishedContent().then(() => {
+    renderSocials();
+    renderSpotify();
+    renderShows();
+    renderGallery();
+    setupHeader();
+    document.getElementById("year").textContent = String(new Date().getFullYear());
+  });
 })();

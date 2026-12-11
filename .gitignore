@@ -1,2 +1,4 @@
 .DS_Store
 .screenshots/
+data/admin-password.local
+*.tmp
