@@ -24,7 +24,7 @@ window.SITE_DATA = {
     { platform: "bandcamp", label: "Bandcamp", handle: "", url: "" },
   ],
 
-  // Dates are YYYY-MM-DD. Shows before today move to "Past shows" automatically.
+  // Dates are YYYY-MM-DD. Shows before today are listed after the upcoming shows.
   // ticketUrl is optional; leave empty to show "Tickets soon".
   shows: [
     // PLACEHOLDER shows: replace with real dates.
