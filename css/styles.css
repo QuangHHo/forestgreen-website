@@ -466,6 +466,10 @@ ol {
   letter-spacing: -0.01em;
 }
 
+.section-head > h2:first-child {
+  margin-top: 0;
+}
+
 .section-intro {
   max-width: 36rem;
   margin-top: 0.9rem;
