@@ -963,3 +963,12 @@ ol {
   justify-content: space-between;
   gap: 1rem;
 }
+
+.admin-link {
+  color: inherit;
+  text-underline-offset: 0.15em;
+}
+
+.admin-link:hover {
+  color: var(--text);
+}

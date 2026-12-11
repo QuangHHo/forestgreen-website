@@ -1,0 +1,168 @@
+{
+  "shows": [
+    {
+      "id": "show-fitzroy-2026-12-12",
+      "date": "2026-12-12",
+      "venue": "Venue TBC",
+      "city": "Fitzroy, VIC",
+      "time": "Doors 8pm",
+      "note": "Placeholder date",
+      "ticketUrl": ""
+    },
+    {
+      "id": "show-brunswick-2027-01-23",
+      "date": "2027-01-23",
+      "venue": "Venue TBC",
+      "city": "Brunswick, VIC",
+      "time": "Doors 7:30pm",
+      "note": "Placeholder date",
+      "ticketUrl": ""
+    },
+    {
+      "id": "show-collingwood-2027-02-20",
+      "date": "2027-02-20",
+      "venue": "Venue TBC",
+      "city": "Collingwood, VIC",
+      "time": "",
+      "note": "Placeholder date",
+      "ticketUrl": ""
+    },
+    {
+      "id": "show-carlton-2026-09-19",
+      "date": "2026-09-19",
+      "venue": "bring what you're carrying",
+      "city": "Carlton, VIC",
+      "time": "",
+      "note": "",
+      "ticketUrl": ""
+    }
+  ],
+  "gallery": [
+    {
+      "id": "live-01",
+      "src": "assets/images/live-01.jpg",
+      "alt": "Forest Green playing live to a packed room",
+      "width": 1024,
+      "height": 682
+    },
+    {
+      "id": "singer-spotlight",
+      "src": "assets/images/singer-spotlight.jpg",
+      "alt": "Singing under a green spotlight",
+      "width": 683,
+      "height": 1024
+    },
+    {
+      "id": "bw-notes-between-songs",
+      "src": "assets/images/bw-notes-between-songs.jpg",
+      "alt": "A \"notes between songs\" card from bring what you're carrying",
+      "width": 682,
+      "height": 1024
+    },
+    {
+      "id": "shirt-back-green-light",
+      "src": "assets/images/shirt-back-green-light.jpg",
+      "alt": "Band shirt lit green on stage with the band playing behind",
+      "width": 1024,
+      "height": 682
+    },
+    {
+      "id": "bw-gear-and-crowd",
+      "src": "assets/images/bw-gear-and-crowd.jpg",
+      "alt": "Keys, guitars and pedals set up, with the crowd in Forest Green shirts",
+      "width": 682,
+      "height": 1024
+    },
+    {
+      "id": "pointing-up",
+      "src": "assets/images/pointing-up.jpg",
+      "alt": "Pointing skyward in warm stage light",
+      "width": 682,
+      "height": 1024
+    },
+    {
+      "id": "keys-shirt-back",
+      "src": "assets/images/keys-shirt-back.jpg",
+      "alt": "Playing keys facing the crowd, shirt reading forest green, Sep 19th 2026, Carlton",
+      "width": 683,
+      "height": 1024
+    },
+    {
+      "id": "dancing-after-the-set",
+      "src": "assets/images/dancing-after-the-set.jpg",
+      "alt": "Dancing in Forest Green shirts",
+      "width": 682,
+      "height": 1024
+    },
+    {
+      "id": "bw-door-list",
+      "src": "assets/images/bw-door-list.jpg",
+      "alt": "Clipboard in hand at the front counter",
+      "width": 682,
+      "height": 1024
+    },
+    {
+      "id": "bw-merch-table",
+      "src": "assets/images/bw-merch-table.jpg",
+      "alt": "The bring what you're carrying shirt at the merch table",
+      "width": 1024,
+      "height": 682
+    },
+    {
+      "id": "keys-head-down",
+      "src": "assets/images/keys-head-down.jpg",
+      "alt": "Keys player with head down, deep in the song",
+      "width": 1024,
+      "height": 683
+    },
+    {
+      "id": "bw-singer-and-crowd",
+      "src": "assets/images/bw-singer-and-crowd.jpg",
+      "alt": "Singing to the seated crowd",
+      "width": 1024,
+      "height": 682
+    },
+    {
+      "id": "conducting-pink-light",
+      "src": "assets/images/conducting-pink-light.jpg",
+      "alt": "Arms out, directing the band under pink light",
+      "width": 682,
+      "height": 1024
+    },
+    {
+      "id": "band-from-behind",
+      "src": "assets/images/band-from-behind.jpg",
+      "alt": "The band from behind, facing the audience",
+      "width": 1024,
+      "height": 682
+    },
+    {
+      "id": "band-group-photo",
+      "src": "assets/images/band-group-photo.jpg",
+      "alt": "The band and friends gathered behind the keys",
+      "width": 1024,
+      "height": 683
+    },
+    {
+      "id": "arms-raised-green-light",
+      "src": "assets/images/arms-raised-green-light.jpg",
+      "alt": "Arms raised to the band under green light",
+      "width": 682,
+      "height": 1024
+    },
+    {
+      "id": "bw-door-list-2",
+      "src": "assets/images/bw-door-list-2.jpg",
+      "alt": "Checking the list at the front counter",
+      "width": 682,
+      "height": 1024
+    },
+    {
+      "id": "bw-merch-shirt",
+      "src": "assets/images/bw-merch-shirt.jpg",
+      "alt": "The show shirt draped over the merch table",
+      "width": 682,
+      "height": 1024
+    }
+  ]
+}
