@@ -52,6 +52,18 @@ function hashPassword(password) {
   return `scrypt$${N}$${r}$${p}$${salt.toString("hex")}$${hash.toString("hex")}`;
 }
 
+function normalizePassword(value) {
+  if (typeof value !== "string") return "";
+  let password = value
+    .replace(/[\u2010\u2011\u2012\u2013\u2014\u2212\uFE58\uFE63\uFF0D]/g, "-")
+    .replace(/[\u200B-\u200D\uFEFF]/g, "")
+    .replace(/\u00A0/g, " ")
+    .trim();
+  const wrapped = password.match(/^(?:`([\s\S]+)`|"([\s\S]+)"|'([\s\S]+)'|\u201C([\s\S]+)\u201D|\u2018([\s\S]+)\u2019)$/);
+  if (wrapped) password = wrapped.slice(1).find(Boolean).trim();
+  return password;
+}
+
 function verifyPassword(password, stored) {
   const parts = String(stored || "").split("$");
   if (parts.length !== 6 || parts[0] !== "scrypt") return false;
@@ -432,7 +444,7 @@ function createServer(options = {}) {
     assertBrowserWrite(req);
     assertLoginAllowed(req);
     const payload = readPayload(await readBody(req));
-    const password = payload && typeof payload.password === "string" ? payload.password : "";
+    const password = normalizePassword(payload && payload.password);
     const auth = readAuth();
     if (!password || !verifyPassword(password, auth.passwordHash)) {
       recordFailure(req);
@@ -447,8 +459,8 @@ function createServer(options = {}) {
     assertBrowserWrite(req);
     requireSession(req);
     const payload = readPayload(await readBody(req));
-    const current = payload && typeof payload.current === "string" ? payload.current : "";
-    const next = payload && typeof payload.password === "string" ? payload.password : "";
+    const current = normalizePassword(payload && payload.current);
+    const next = normalizePassword(payload && payload.password);
     if (next.length < 10 || next.length > 200) {
       throw httpError(400, "Use at least 10 characters for the new password.");
     }
@@ -736,4 +748,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { createServer, hashPassword };
+module.exports = { createServer, hashPassword, normalizePassword };

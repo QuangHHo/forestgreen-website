@@ -94,7 +94,9 @@ describe("admin portal", { concurrency: 1 }, () => {
     const denied = await request("POST", "/api/admin/shows", { body: SHOW });
     assert.equal(denied.status, 401);
 
-    const login = await request("POST", "/api/login", { body: { password: PASSWORD } });
+    const login = await request("POST", "/api/login", {
+      body: { password: " \u201C" + PASSWORD.replace(/-/g, "\u2013") + "\u201D\n" },
+    });
     assert.equal(login.status, 200);
     const setCookie = login.headers.getSetCookie();
     assert.ok(setCookie.length >= 1);

@@ -133,6 +133,17 @@ input:focus-visible {
   outline-offset: 2px;
 }
 
+.password-row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.password-row input {
+  flex: 1;
+  min-width: 0;
+}
+
 .form-actions,
 .row-actions {
   display: flex;

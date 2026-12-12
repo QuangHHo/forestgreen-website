@@ -43,19 +43,39 @@
     setText("status", message || "");
   }
 
+  const SERVER_UNREACHABLE = "Can't reach the admin server. In the site folder, run npm start, then open http://localhost:3000/admin.";
+
+  function normalizePassword(value) {
+    let password = String(value || "")
+      .replace(/[\u2010\u2011\u2012\u2013\u2014\u2212\uFE58\uFE63\uFF0D]/g, "-")
+      .replace(/[\u200B-\u200D\uFEFF]/g, "")
+      .replace(/\u00A0/g, " ")
+      .trim();
+    const wrapped = password.match(/^(?:`([\s\S]+)`|"([\s\S]+)"|'([\s\S]+)'|\u201C([\s\S]+)\u201D|\u2018([\s\S]+)\u2019)$/);
+    if (wrapped) password = wrapped.slice(1).find(Boolean).trim();
+    return password;
+  }
+
   async function api(path, { method = "GET", body } = {}) {
-    const response = await fetch(path, {
-      method,
-      credentials: "same-origin",
-      headers: {
-        "X-Forest-Admin": "1",
-        ...(body ? { "Content-Type": "application/json" } : {}),
-      },
-      body: body ? JSON.stringify(body) : undefined,
-    });
+    let response;
+    try {
+      response = await fetch(path, {
+        method,
+        credentials: "same-origin",
+        headers: {
+          "X-Forest-Admin": "1",
+          ...(body ? { "Content-Type": "application/json" } : {}),
+        },
+        body: body ? JSON.stringify(body) : undefined,
+      });
+    } catch {
+      const error = new Error(SERVER_UNREACHABLE);
+      error.status = 0;
+      throw error;
+    }
     const payload = await response.json().catch(() => ({}));
     if (!response.ok) {
-      const error = new Error(payload.error || "That didn't work. Try again.");
+      const error = new Error(payload.error || SERVER_UNREACHABLE);
       error.status = response.status;
       throw error;
     }
@@ -233,7 +253,7 @@
     const button = event.target.querySelector("button");
     await withButton(button, async () => {
       try {
-        await api("/api/login", { method: "POST", body: { password: $("password").value } });
+        await api("/api/login", { method: "POST", body: { password: normalizePassword($("password").value) } });
         $("password").value = "";
         await refresh();
         showApp();
@@ -242,6 +262,14 @@
         setText("login-error", error.message);
       }
     });
+  });
+
+  $("toggle-password").addEventListener("click", () => {
+    const input = $("password");
+    const show = input.type === "password";
+    input.type = show ? "text" : "password";
+    $("toggle-password").textContent = show ? "Hide" : "Show";
+    input.focus();
   });
 
   $("logout").addEventListener("click", async () => {
@@ -419,7 +447,7 @@
       try {
         await api("/api/admin/password", {
           method: "POST",
-          body: { current: $("password-current").value, password: next },
+          body: { current: normalizePassword($("password-current").value), password: normalizePassword(next) },
         });
         event.target.reset();
         resetShowForm();
