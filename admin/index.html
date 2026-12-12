@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500&family=Inter:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="/css/styles.css">
   <link rel="stylesheet" href="/css/admin.css">
+  <script src="/js/backend-client.js" defer></script>
   <script src="/js/admin.js" defer></script>
 </head>
 <body data-state="checking">
@@ -19,6 +20,11 @@
 
   <section class="login-view view" id="login-view" hidden>
     <form id="login-form">
+      <div id="email-field" hidden>
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="username" maxlength="320" spellcheck="false">
+      </div>
+      <label for="password" id="password-label" hidden>Password</label>
       <input id="password" name="password" type="password" autocomplete="off" required aria-label="Password">
       <button class="button button-primary" type="submit">Sign in</button>
       <p class="form-error" id="login-error" role="alert"></p>
@@ -90,14 +96,18 @@
           <header class="section-head">
             <p class="eyebrow">From the room</p>
             <h2 id="gallery-admin-title">Gallery</h2>
-            <p class="section-intro">JPEG, PNG, WEBP or GIF, up to 8 MB. On an iPhone, if a photo is refused, export it as a JPEG.</p>
+            <p class="section-intro" id="gallery-intro">JPEG, PNG, WEBP or GIF, up to 8 MB. On an iPhone, if a photo is refused, export it as a JPEG.</p>
           </header>
 
           <form class="editor" id="photo-form">
             <h3>Add a photo</h3>
             <div class="field">
               <label for="photo-file">Photo</label>
-              <input id="photo-file" name="file" type="file" accept="image/jpeg,image/png,image/webp,image/gif,.jpg,.jpeg,.png,.webp,.gif" required>
+              <input id="photo-file" name="file" type="file" accept="image/jpeg,image/png,image/webp,image/gif,.jpg,.jpeg,.png,.webp,.gif">
+            </div>
+            <div class="field" id="photo-url-field" hidden>
+              <label for="photo-url">Or image link</label>
+              <input id="photo-url" name="imageUrl" type="url" inputmode="url" maxlength="2000" placeholder="https://" autocomplete="off">
             </div>
             <div class="photo-preview" id="photo-preview" hidden></div>
             <div class="field">

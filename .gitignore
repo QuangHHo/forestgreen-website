@@ -2,3 +2,8 @@
 .screenshots/
 data/admin-password.local
 *.tmp
+node_modules/
+dist/
+.secrets/
+.amplify/
+amplify.local.json

@@ -1,9 +1,10 @@
 /*
   Site content for Forest Green.
-  Shows and gallery on the running site come from content/site.json,
-  which the admin portal edits. The copies below are the fallback when
-  that file cannot be loaded. Social links and the Spotify URL are edited here.
-  Anything marked PLACEHOLDER should be replaced with real details.
+  When the Amplify backend is configured and already has rows, the public
+  site reads shows and the gallery from there. Otherwise it uses
+  content/site.json, then the copies below. Social links and the Spotify
+  URL are edited here. Anything marked PLACEHOLDER should be replaced
+  with real details.
 */
 window.SITE_DATA = {
   // PLACEHOLDER: paste any open.spotify.com artist, album, playlist or track link,

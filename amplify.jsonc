@@ -1,0 +1,25 @@
+{
+  // Static Forest Green site. Amplify Gen 3 publishes dist/ and applies migrations/.
+  "name": "forestgreen-website",
+  "deploy": {
+    "install": "npm install",
+    "build": "npm run build",
+    "output_directory": "dist"
+  },
+  "routes": {
+    "/admin": { "to": "/admin/index.html" },
+    "/admin/": { "to": "/admin/index.html" }
+  },
+  "backend": {
+    "auth": {
+      "appName": "Forest Green",
+      // A backend.auth block replaces the defaults, so email/password stays listed.
+      // Sign-up is off: only an account created with the Amplify CLI can sign in at /admin.
+      "emailAndPassword": {
+        "enabled": true,
+        "disableSignUp": true,
+        "minPasswordLength": 10
+      }
+    }
+  }
+}
