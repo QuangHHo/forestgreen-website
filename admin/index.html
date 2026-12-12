@@ -18,26 +18,10 @@
   <a class="skip-link" href="#admin-main">Skip to content</a>
 
   <section class="login-view view" id="login-view" hidden>
-    <div class="login-card">
-      <p class="eyebrow">Forest Green</p>
-      <h1>Site admin</h1>
-      <p class="login-lead">Add shows and update the gallery. Changes go on the public site as soon as you save them.</p>
-      <form id="login-form">
-        <label class="sr-only" for="username">Name</label>
-        <input class="sr-only" id="username" name="username" type="text" autocomplete="username" value="Forest Green" tabindex="-1">
-        <label for="password">Password</label>
-        <div class="password-row">
-          <input id="password" name="password" type="password" autocomplete="off" required>
-          <button class="button button-ghost button-small" type="button" id="toggle-password">Show</button>
-        </div>
-        <button class="button button-primary" type="submit">Enter</button>
-        <p class="form-error" id="login-error" role="alert"></p>
-      </form>
-      <noscript>
-        <p class="form-error">Sign-in needs the site server. In the site folder, run npm start, then open http://localhost:3000/admin.</p>
-      </noscript>
-      <p class="login-back"><a href="/">Back to the site</a></p>
-    </div>
+    <form id="login-form">
+      <input id="password" name="password" type="password" autocomplete="off" required aria-label="Password">
+      <p class="form-error" id="login-error" role="alert"></p>
+    </form>
   </section>
 
   <div class="app-view view" id="app-view" hidden>

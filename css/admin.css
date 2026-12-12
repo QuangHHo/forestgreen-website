@@ -39,7 +39,10 @@ body[data-state="checking"] .view {
   padding: 2rem 1.25rem;
 }
 
-.login-card,
+#login-form {
+  width: min(100%, 280px);
+}
+
 .editor,
 .admin-show,
 .photo-card {
@@ -48,40 +51,15 @@ body[data-state="checking"] .view {
   border-radius: var(--radius);
 }
 
-.login-card {
-  width: min(100%, 420px);
-  padding: 2rem 1.5rem 1.5rem;
-}
-
-.login-card h1,
 .editor h3,
 .admin-show h3 {
   font-family: var(--font-display);
   font-weight: 500;
 }
 
-.login-card h1 {
-  margin: 0.35rem 0 0.75rem;
-  font-size: clamp(2.4rem, 6vw, 3.4rem);
-}
-
-.login-lead,
-.login-back,
 .muted,
 .admin-status {
   color: var(--muted);
-}
-
-.login-lead {
-  margin-bottom: 1.5rem;
-}
-
-.login-back {
-  margin: 1.25rem 0 0;
-}
-
-.login-back a {
-  color: var(--green);
 }
 
 .field {
@@ -131,17 +109,6 @@ input.sr-only {
 input:focus-visible {
   outline: 2px solid var(--amber);
   outline-offset: 2px;
-}
-
-.password-row {
-  display: flex;
-  gap: 0.5rem;
-  align-items: center;
-}
-
-.password-row input {
-  flex: 1;
-  min-width: 0;
 }
 
 .form-actions,
@@ -297,8 +264,7 @@ input:focus-visible {
     grid-template-columns: 1fr;
   }
 
-  .form-actions .button,
-  .login-card .button {
+  .form-actions .button {
     width: 100%;
   }
 }

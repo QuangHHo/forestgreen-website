@@ -264,14 +264,6 @@
     });
   });
 
-  $("toggle-password").addEventListener("click", () => {
-    const input = $("password");
-    const show = input.type === "password";
-    input.type = show ? "text" : "password";
-    $("toggle-password").textContent = show ? "Hide" : "Show";
-    input.focus();
-  });
-
   $("logout").addEventListener("click", async () => {
     try {
       await api("/api/logout", { method: "POST" });
