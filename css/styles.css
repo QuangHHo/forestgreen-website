@@ -830,14 +830,9 @@ ol {
 
 /* Follow */
 
-.follow .section-head {
-  text-align: center;
-}
-
 .social-buttons {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: 0.75rem;
 }
 
@@ -902,7 +897,6 @@ ol {
 .contact {
   margin-top: 2.5rem;
   color: var(--muted);
-  text-align: center;
 }
 
 .contact a {
