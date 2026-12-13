@@ -205,9 +205,26 @@
     return match ? match.columns : 2;
   }
 
+  function publicPhotoSrc(src) {
+    if (typeof src !== "string" || src.includes("..")) return "";
+    if (/^assets\/images\/[A-Za-z0-9_./-]+$/.test(src)) return src;
+    if (/^data:image\/(jpeg|png|gif|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(src)) return src;
+    try {
+      const url = new URL(src);
+      if (url.protocol === "https:") return url.href;
+    } catch {
+      return "";
+    }
+    return "";
+  }
+
   function renderGallery() {
     const grid = document.getElementById("gallery-grid");
-    const photos = data.gallery || [];
+    const photos = (data.gallery || []).reduce((list, photo) => {
+      const src = publicPhotoSrc(photo.src);
+      if (src) list.push(Object.assign({}, photo, { src: src }));
+      return list;
+    }, []);
 
     const tiles = photos.map((photo, index) => ({
       ratio: photo.width && photo.height ? photo.height / photo.width : 1,
@@ -322,7 +339,44 @@
     });
   }
 
+  function mapLiveShow(row) {
+    return {
+      date: row.show_date,
+      venue: row.venue,
+      city: row.city || "",
+      time: row.show_time || "",
+      note: row.note || "",
+      ticketUrl: row.ticket_url || "",
+    };
+  }
+
+  function mapLivePhoto(row) {
+    const photo = { src: row.src, alt: row.alt || "" };
+    if (Number.isInteger(row.width) && row.width > 0) photo.width = row.width;
+    if (Number.isInteger(row.height) && row.height > 0) photo.height = row.height;
+    return photo;
+  }
+
+  async function loadLiveContent() {
+    const backend = window.forestBackend;
+    if (!backend || typeof backend.from !== "function") return false;
+    try {
+      const showsResult = await backend.from("shows").select("show_date,venue,city,show_time,note,ticket_url").order("show_date", { ascending: true });
+      const galleryResult = await backend.from("gallery_items").select("src,alt,width,height,sort_order").order("sort_order", { ascending: true });
+      if (showsResult.error || galleryResult.error) return false;
+      const shows = Array.isArray(showsResult.data) ? showsResult.data : [];
+      const gallery = Array.isArray(galleryResult.data) ? galleryResult.data : [];
+      if (!shows.length && !gallery.length) return false;
+      data.shows = shows.map(mapLiveShow);
+      data.gallery = gallery.map(mapLivePhoto);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
   async function loadPublishedContent() {
+    if (await loadLiveContent()) return;
     try {
       const response = await fetch("content/site.json", { cache: "no-store", signal: AbortSignal.timeout(4000) });
       if (!response.ok) return;
