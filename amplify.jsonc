@@ -14,7 +14,8 @@
     "auth": {
       "appName": "Forest Green",
       // A backend.auth block replaces the defaults, so email/password stays listed.
-      // Sign-up is off: only an account created with the Amplify CLI can sign in at /admin.
+      // Sign-up is off. /admin asks for a password and signs in as one CLI user
+      // (admin@forestgreen.com.au, or AMPLIFY_ADMIN_EMAIL). See README.md.
       "emailAndPassword": {
         "enabled": true,
         "disableSignUp": true,

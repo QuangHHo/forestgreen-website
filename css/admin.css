@@ -45,11 +45,6 @@ body[data-state="checking"] .view {
   width: min(100%, 320px);
 }
 
-#email-field {
-  display: grid;
-  gap: 0.35rem;
-}
-
 #login-form .button {
   width: 100%;
 }

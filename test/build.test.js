@@ -22,7 +22,7 @@ function walk(dir) {
   return files;
 }
 
-function loadClient(source) {
+function loadPage(source) {
   const storage = new Map();
   const localStorage = {
     getItem: (key) => (storage.has(key) ? storage.get(key) : null),
@@ -61,7 +61,11 @@ function loadClient(source) {
     queueMicrotask,
   });
   vm.runInNewContext(source, window, { timeout: 3000 });
-  return window.forestBackend;
+  return window;
+}
+
+function loadClient(source) {
+  return loadPage(source).forestBackend;
 }
 
 describe("amplify static build", () => {
@@ -101,6 +105,7 @@ describe("amplify static build", () => {
     assert.equal(client.includes(KEY), false);
     assert.equal(client.includes("data/auth.json"), false);
     assert.equal(loadClient(client), null);
+    assert.equal(loadPage(client).forestAdminEmail, "admin@forestgreen.com.au");
     const stub = fs.readFileSync(path.join(ROOT, "js/backend-client.js"), "utf8");
     assert.match(stub, /window\.forestBackend = null/);
   });
@@ -119,17 +124,83 @@ describe("amplify static build", () => {
     assert.match(client, /@aws-amplifygen3\/backend-client-js/);
     const entry = fs.readFileSync(path.join(ROOT, "js/backend-client.entry.js"), "utf8");
     assert.match(entry, /createClient\(url, key\)/);
-    const backend = loadClient(client);
+    const page = loadPage(client);
+    const backend = page.forestBackend;
     assert.equal(typeof backend, "object");
     assert.equal(typeof backend.auth.signIn.email, "function");
     assert.equal(typeof backend.auth.getSession, "function");
     assert.equal(typeof backend.auth.signOut, "function");
     assert.equal(typeof backend.from, "function");
+    assert.equal(page.forestAdminEmail, "admin@forestgreen.com.au");
+    assert.equal(result.adminEmail, "admin@forestgreen.com.au");
     const admin = fs.readFileSync(path.join(outDir, "admin/index.html"), "utf8");
     assert.match(admin, /backend-client\.js/);
-    assert.match(admin, /id="email"/);
+    assert.match(admin, /id="password"[^>]*autocomplete="current-password"/);
+    assert.match(admin, /id="signed-in-label">Admin</);
+    assert.doesNotMatch(admin, /id="email"/);
+    assert.doesNotMatch(admin, /type="email"/);
     assert.equal(admin.includes(KEY), false);
+    assert.equal(admin.includes("admin@forestgreen.com.au"), false);
     assert.equal(fs.readFileSync(path.join(outDir, "index.html"), "utf8").includes(KEY), false);
+    const adminScript = fs.readFileSync(path.join(outDir, "js/admin.js"), "utf8");
+    assert.match(adminScript, /Enter password/);
+    assert.match(adminScript, /Invalid password/);
+    assert.match(adminScript, /signIn\.email/);
+    assert.match(adminScript, /adminEmail\(\)/);
+    assert.doesNotMatch(adminScript, /\$\("email"\)/);
+    assert.doesNotMatch(adminScript, /Enter your email/);
+  });
+
+  it("inlines AMPLIFY_ADMIN_EMAIL and leaves passwords out of the bundle", () => {
+    const outDir = path.join(tmp, "email-override");
+    const override = "editor@forestgreen.com.au";
+    const secret = "super-secret-password";
+    const result = buildSite({
+      root: ROOT,
+      outDir,
+      env: {
+        AMPLIFY_BACKEND_URL: BACKEND_URL,
+        AMPLIFY_BACKEND_PUBLISHABLE_KEY: KEY,
+        AMPLIFY_ADMIN_EMAIL: "  " + override + "  ",
+        AMPLIFY_ADMIN_PASSWORD: secret,
+        SERVICE_ROLE_KEY: "service_role_secret_value",
+      },
+    });
+    assert.equal(result.adminEmail, override);
+    const client = fs.readFileSync(path.join(outDir, "js/backend-client.js"), "utf8");
+    assert.equal(loadPage(client).forestAdminEmail, override);
+    const published = Buffer.concat(
+      walk(outDir)
+        .filter((file) => !file.includes(`${path.sep}assets${path.sep}`))
+        .map((file) => fs.readFileSync(file))
+    ).toString("utf8");
+    assert.equal(published.includes(secret), false);
+    assert.equal(published.includes("service_role_secret_value"), false);
+    assert.equal(published.includes("passwordHash"), false);
+    for (const banned of ["data", "test", "server.js", "package.json"]) {
+      assert.equal(fs.existsSync(path.join(outDir, banned)), false, banned);
+    }
+  });
+
+  it("refuses an admin email that is not an email address", () => {
+    assert.throws(
+      () => buildSite({
+        root: ROOT,
+        outDir: path.join(tmp, "bad-email"),
+        env: { AMPLIFY_ADMIN_EMAIL: "not-an-email" },
+      }),
+      /AMPLIFY_ADMIN_EMAIL/
+    );
+  });
+
+  it("documents the single admin user command", () => {
+    const readme = fs.readFileSync(path.join(ROOT, "README.md"), "utf8");
+    assert.match(
+      readme,
+      /aws amplifygen3 backend user create --env production --email admin@forestgreen\.com\.au --email-verified/
+    );
+    assert.doesNotMatch(readme, /--password\b/);
+    assert.doesNotMatch(readme, /service_role|hpk_v1|passwordHash/);
   });
 
   it("refuses a half-set backend environment", () => {

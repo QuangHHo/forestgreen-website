@@ -79,6 +79,13 @@ describe("admin portal", { concurrency: 1 }, () => {
     assert.equal(admin.status, 200);
     assert.match(admin.text, /Add a show/);
     assert.match(admin.text, /Add a photo/);
+    assert.match(admin.text, /id="password"[^>]*autocomplete="current-password"/);
+    assert.match(admin.text, />Password</);
+    assert.match(admin.text, />Sign in</);
+    assert.match(admin.text, /id="signed-in-label">Admin</);
+    assert.doesNotMatch(admin.text, /id="email"/);
+    assert.doesNotMatch(admin.text, /type="email"/);
+    assert.doesNotMatch(admin.text, /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/);
 
     assert.equal((await request("GET", "/server.js")).status, 404);
     assert.equal((await request("GET", "/data/auth.json")).status, 404);
