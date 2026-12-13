@@ -20,12 +20,8 @@
 
   <section class="login-view view" id="login-view" hidden>
     <form id="login-form">
-      <div id="email-field" hidden>
-        <label for="email">Email</label>
-        <input id="email" name="email" type="email" autocomplete="username" maxlength="320" spellcheck="false">
-      </div>
-      <label for="password" id="password-label" hidden>Password</label>
-      <input id="password" name="password" type="password" autocomplete="off" required aria-label="Password">
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password">
       <button class="button button-primary" type="submit">Sign in</button>
       <p class="form-error" id="login-error" role="alert"></p>
     </form>
@@ -35,7 +31,7 @@
     <header class="admin-bar">
       <div class="container wide admin-bar-inner">
         <a class="admin-brand" href="/">forest green</a>
-        <p class="eyebrow">Site admin</p>
+        <p class="eyebrow" id="signed-in-label">Admin</p>
         <a class="button button-ghost button-small" href="/">View site</a>
         <button class="button button-ghost button-small" type="button" id="logout">Log out</button>
       </div>

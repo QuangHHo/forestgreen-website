@@ -3,6 +3,7 @@
 
   const LOCAL_MAX_IMAGE_BYTES = 8 * 1024 * 1024;
   const AMPLIFY_MAX_IMAGE_BYTES = 6 * 1024 * 1024;
+  const DEFAULT_ADMIN_EMAIL = "admin@forestgreen.com.au";
   const SHOW_COLUMNS = "id,show_date,venue,city,show_time,note,ticket_url";
   const GALLERY_COLUMNS = "id,src,alt,width,height,sort_order";
   const state = { shows: [], gallery: [], editingId: null };
@@ -11,6 +12,12 @@
 
   function amplifyClient() {
     return window.forestBackend || null;
+  }
+
+  function adminEmail() {
+    const configured = window.forestAdminEmail;
+    if (typeof configured === "string" && configured.trim()) return configured.trim();
+    return DEFAULT_ADMIN_EMAIL;
   }
 
   function h(tag, attrs, ...children) {
@@ -44,6 +51,7 @@
     $("login-view").hidden = true;
     $("app-view").hidden = false;
     setText("login-error", "");
+    setText("signed-in-label", "Admin");
   }
 
   function status(message) {
@@ -67,17 +75,30 @@
   function authMessage(error) {
     if (!error || error.status === 0) return BACKEND_UNREACHABLE;
     const known = {
-      INVALID_EMAIL_OR_PASSWORD: "That email or password isn't right.",
+      INVALID_EMAIL_OR_PASSWORD: "Invalid password",
       PASSWORD_TOO_SHORT: "Use at least 10 characters for the new password.",
       PASSWORD_TOO_LONG: "That password is too long.",
       EMAIL_PASSWORD_DISABLED: "Email sign-in is turned off on the backend.",
-      VALIDATION_ERROR: "Check the email and password and try again.",
-      MISSING_FIELD: "Enter both an email and a password.",
+      VALIDATION_ERROR: "Check the password and try again.",
+      MISSING_FIELD: "Enter password",
     };
     if (known[error.code]) return known[error.code];
-    if (error.status === 401) return "That email or password isn't right.";
+    if (error.status === 401) return "Invalid password";
     console.warn(error.code, error.message);
     return "Something went wrong. Try again.";
+  }
+
+  function loginErrorMessage(error) {
+    if (!error || error.status === 0) return BACKEND_UNREACHABLE;
+    if (error.code === "MISSING_FIELD") return "Enter password";
+    if (
+      error.code === "INVALID_EMAIL_OR_PASSWORD" ||
+      error.code === "VALIDATION_ERROR" ||
+      error.status === 401
+    ) {
+      return "Invalid password";
+    }
+    return authMessage(error);
   }
 
   function fail(status, message) {
@@ -658,9 +679,6 @@
 
   function configureLogin() {
     const live = Boolean(amplifyClient());
-    $("email-field").hidden = !live;
-    $("email").required = live;
-    $("password-label").hidden = !live;
     $("photo-file").required = !live;
     $("photo-url-field").hidden = !live;
     if (live) {
@@ -673,17 +691,29 @@
     const button = event.target.querySelector("button");
     await withButton(button, async () => {
       try {
+        const password = normalizePassword($("password").value);
+        if (!password) throw new Error("Enter password");
         const backend = amplifyClient();
         if (backend) {
-          const email = $("email").value.trim();
-          if (!email) throw new Error("Enter your email.");
-          const { data, error } = await backend.auth.signIn.email({
-            email,
-            password: normalizePassword($("password").value),
-          });
-          if (error || !data || !data.session) throw new Error(authMessage(error));
+          let result;
+          try {
+            result = await backend.auth.signIn.email({
+              email: adminEmail(),
+              password,
+            });
+          } catch {
+            throw new Error(BACKEND_UNREACHABLE);
+          }
+          const data = result && result.data;
+          const error = result && result.error;
+          if (error || !data || !data.session) throw new Error(loginErrorMessage(error));
         } else {
-          await api("/api/login", { method: "POST", body: { password: normalizePassword($("password").value) } });
+          try {
+            await api("/api/login", { method: "POST", body: { password } });
+          } catch (error) {
+            if (error.status === 401) throw new Error("Invalid password");
+            throw error;
+          }
         }
         $("password").value = "";
         await refresh();

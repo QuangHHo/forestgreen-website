@@ -20,6 +20,16 @@ const FORBIDDEN = new Set([
   ".git",
   "auth.json",
 ]);
+const DEFAULT_ADMIN_EMAIL = "admin@forestgreen.com.au";
+
+function adminEmailFrom(env) {
+  const raw = env.AMPLIFY_ADMIN_EMAIL;
+  const email = raw == null || String(raw).trim() === "" ? DEFAULT_ADMIN_EMAIL : String(raw).trim();
+  if (email.length > 320 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    throw new Error("AMPLIFY_ADMIN_EMAIL must be an email address.");
+  }
+  return email;
+}
 
 function buildSite(options = {}) {
   const root = path.resolve(options.root || path.join(__dirname, ".."));
@@ -32,6 +42,7 @@ function buildSite(options = {}) {
   if (Boolean(url) !== Boolean(key)) {
     throw new Error("Set both AMPLIFY_BACKEND_URL and AMPLIFY_BACKEND_PUBLISHABLE_KEY, or leave both unset.");
   }
+  const adminEmail = adminEmailFrom(env);
 
   fs.rmSync(outDir, { recursive: true, force: true });
   fs.mkdirSync(outDir, { recursive: true });
@@ -61,6 +72,7 @@ function buildSite(options = {}) {
     define: {
       __AMPLIFY_BACKEND_URL__: JSON.stringify(url),
       __AMPLIFY_BACKEND_PUBLISHABLE_KEY__: JSON.stringify(key),
+      __AMPLIFY_ADMIN_EMAIL__: JSON.stringify(adminEmail),
     },
   });
 
@@ -76,7 +88,7 @@ function buildSite(options = {}) {
     throw new Error("Build published files that must stay private: " + leaked.join(", "));
   }
 
-  return { outDir, backendConfigured: Boolean(url && key) };
+  return { outDir, backendConfigured: Boolean(url && key), adminEmail };
 }
 
 module.exports = { buildSite };
@@ -86,7 +98,7 @@ if (require.main === module) {
     const result = buildSite();
     const where = path.relative(path.join(__dirname, ".."), result.outDir) || ".";
     if (result.backendConfigured) {
-      console.log("Built " + where + "/ with the Amplify backend URL and publishable key inlined.");
+      console.log("Built " + where + "/ with the Amplify backend URL, publishable key, and admin email inlined.");
     } else {
       console.log("Built " + where + "/ without Amplify backend variables. Hosted /admin cannot sign in until a build injects them.");
     }
